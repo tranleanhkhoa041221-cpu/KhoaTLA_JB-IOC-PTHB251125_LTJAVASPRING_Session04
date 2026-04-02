@@ -13,4 +13,5 @@ public class EnrollmentResponse {
     private Long id;
     private StudentShortResponse student;
     private CourseShortResponse course;
+    private String enrolledAt;
 }

@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import ra.edu.response.ApiResponse;
 import ra.edu.dto.StudentCreateRequest;
-import ra.edu.entity.Student;
+import ra.edu.response.StudentResponse;
 import ra.edu.service.StudentService;
 
 import java.util.List;
@@ -22,7 +22,7 @@ public class StudentController {
     @GetMapping
     public ResponseEntity<?> findAll() {
         try {
-            List<Student> students = studentService.findAll();
+            List<StudentResponse> students = studentService.findAll();
             return new ResponseEntity<>(ApiResponse.ok("List of students", students), HttpStatus.OK);
         } catch (ResponseStatusException e) {
             return new ResponseEntity<>(ApiResponse.error(e.getReason()), e.getStatusCode());
@@ -34,7 +34,7 @@ public class StudentController {
     @PostMapping
     public ResponseEntity<?> create(@RequestBody StudentCreateRequest req) {
         try {
-           StudentCreateRequest created = studentService.createStudent(req);
+           StudentResponse created = studentService.createStudent(req);
             return new ResponseEntity<>(ApiResponse.ok("Instructor created", created), HttpStatus.CREATED);
         } catch (ResponseStatusException e) {
             return new ResponseEntity<>(ApiResponse.error(e.getReason()), e.getStatusCode());
